@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BloomBetter - Games</title>
+<meta name="theme-color" content="#7E6B9B">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#7E6B9B;--purple-mid:#9683B2;--purple-light:#B8A9CD;
+  --lavender:#C9BDE0;--lavender-light:#DDD4EC;--lavender-pale:#EDE8F5;
+  --lavender-whisper:#F5F1FA;--mauve:#B89FC2;--rose:#C9A0B0;
+  --cream:#FDFBFF;--stone:#7A7186;--earth:#564D63;--deep:#352F3E;
+  --soft-white:#FEFCFF;--green-soft:#A8C5A0;--green-pale:#E5F0E3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--earth);background:var(--cream);line-height:1.7;font-weight:300;overflow-x:hidden}
+nav{position:sticky;top:0;left:0;right:0;z-index:200;padding:1.1rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(253,251,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(126,107,155,0.1)}
+.logo{font-family:'Lora',serif;font-size:1.4rem;font-weight:500;color:var(--deep);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--purple)}
+.nav-links{display:flex;gap:1.25rem;list-style:none;align-items:center;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--stone);font-size:0.9rem;font-weight:400;letter-spacing:0.02em}
+.nav-links a:hover{color:var(--deep)}
+.nav-cta{background:var(--purple);color:white!important;padding:0.55rem 1.1rem;border-radius:100px;font-weight:500}
+.hero,.page-hero{padding:5.5rem 2rem 3.5rem;text-align:center;background:linear-gradient(180deg,var(--lavender-whisper) 0%,var(--cream) 100%)}
+.hero h1,.page-hero h1{font-family:'Lora',serif;font-size:clamp(2rem,5vw,3.6rem);font-weight:500;line-height:1.2;color:var(--deep);letter-spacing:-0.02em;margin-bottom:1rem}
+.hero p,.page-hero p,.subtitle{font-size:1rem;color:var(--stone);max-width:640px;margin:0 auto}
+.eyebrow{font-size:0.78rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--purple-mid);margin-bottom:1rem}
+.section{padding:4rem 2rem;max-width:1050px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:2rem}
+.section-header h2{font-family:'Lora',serif;font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:500;color:var(--deep);margin-bottom:0.5rem}
+.section-header p{color:var(--stone);font-size:0.98rem;max-width:520px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.card,.hl-card,.value-card,.game-card{background:var(--soft-white);border:1px solid rgba(126,107,155,0.1);border-radius:18px;padding:1.5rem;box-shadow:0 8px 24px rgba(126,107,155,0.04)}
+.card h3,.hl-card h3,.value-card h3,.game-card h3{font-family:'Lora',serif;font-size:1.08rem;font-weight:500;color:var(--deep);margin-bottom:0.35rem}
+.card p,.hl-card p,.value-card p,.game-card p{color:var(--stone);font-size:0.9rem}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:0.45rem;padding:0.9rem 1.6rem;border-radius:100px;text-decoration:none;font-weight:500;font-size:0.95rem;border:none;cursor:pointer}
+.btn-primary{background:var(--purple);color:white}
+.btn-secondary{background:transparent;color:var(--earth);border:1.5px solid var(--lavender)}
+.btn-row{display:flex;gap:0.85rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+.quote-section{padding:3rem 2rem;background:var(--lavender-whisper)}
+.quote-inner{max-width:650px;margin:0 auto;text-align:center}
+.quote-inner blockquote{font-family:'Lora',serif;font-size:clamp(1.05rem,2vw,1.3rem);font-style:italic;color:var(--deep);line-height:1.65;margin-bottom:0.9rem}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+footer{background:var(--deep);color:rgba(255,255,255,0.75);padding:2rem;text-align:center;font-size:0.8rem;margin-top:3rem}
+.footer-logo{font-family:'Lora',serif;font-size:1.1rem;color:white;margin-bottom:0.5rem}
+.footer-logo span{color:var(--lavender)}
+.helplines-grid,.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.hl-badge,.game-tag{display:inline-flex;font-size:0.68rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.25rem 0.7rem;border-radius:100px;background:var(--lavender-pale);color:var(--purple);margin-bottom:0.55rem}
+.hl-num{font-size:1rem;font-weight:600;color:var(--purple);margin:0.2rem 0 0.35rem}
+.r-list{display:flex;flex-direction:column;gap:0.75rem}
+.r-item{background:var(--soft-white);border:1px solid rgba(126,107,155,0.08);border-radius:11px;padding:1rem 1.15rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.r-item-text h3{font-family:'Lora',serif;font-size:0.95rem;font-weight:500;color:var(--deep);margin-bottom:0.12rem}
+.r-item-text p{font-size:0.84rem;color:var(--stone)}
+.r-item>a{flex-shrink:0;color:var(--purple);text-decoration:none;font-weight:500;font-size:0.84rem}
+.disclaimer{padding:1.5rem 2rem;text-align:center;max-width:750px;margin:0 auto}
+.disclaimer p{font-size:0.8rem;color:var(--stone)}
+.game-wrap{max-width:850px;margin:0 auto;padding:0 2rem 3rem}
+.game-box{margin:1.5rem auto 2.5rem;background:var(--soft-white);border:1px solid rgba(126,107,155,0.1);border-radius:22px;padding:2rem;text-align:center}
+.breath-bubble-wrap{position:relative;width:200px;height:200px;margin:0 auto 1.5rem}
+.breath-bubble{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--lavender-pale),var(--purple-light),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:500;color:#fff;transition:transform 4s ease-in-out;box-shadow:0 8px 40px rgba(126,107,155,0.25)}
+.breath-bubble.inhale{transform:scale(1.35)}
+.breath-bubble.exhale{transform:scale(0.8)}
+.breath-ring{position:absolute;inset:-12px;border-radius:50%;border:2px dashed var(--lavender-light);opacity:0.5;animation:ringRotate 14s linear infinite}
+@keyframes ringRotate{to{transform:rotate(360deg)}}
+.breath-pattern-row,.affirm-cat-row{display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.2rem}
+.breath-pat-btn,.affirm-cat-btn{font-size:0.78rem;padding:0.38rem 0.85rem;border-radius:100px;border:1.5px solid var(--lavender-light);background:transparent;color:var(--stone);cursor:pointer;font-family:'DM Sans',sans-serif}
+.breath-pat-btn.active,.affirm-cat-btn.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.breath-info,.garden-count{font-size:0.85rem;color:var(--stone);min-height:1.2rem;margin-bottom:0.3rem}
+.breath-controls{display:flex;gap:0.75rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+.garden-input-row{display:flex;gap:0.7rem;max-width:420px;margin:0 auto 1.3rem;flex-wrap:wrap}
+.garden-input{flex:1;font-family:'DM Sans',sans-serif;font-size:0.92rem;padding:0.65rem 1rem;border:1.5px solid var(--lavender-light);border-radius:100px;background:var(--soft-white);color:var(--deep);outline:none;min-width:240px}
+.garden-plot{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;min-height:110px;padding:1.5rem;background:rgba(126,107,155,0.03);border-radius:20px;border:1.5px dashed var(--lavender-light)}
+.garden-flower{display:flex;flex-direction:column;align-items:center;gap:0.25rem}
+.garden-flower .gf-icon{font-size:2.1rem}
+.garden-flower .gf-label{font-size:0.72rem;color:var(--stone);max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.garden-empty{color:var(--lavender);font-size:0.88rem;padding:2rem}
+.mem2-board{display:grid;grid-template-columns:repeat(4,1fr);gap:0.65rem;max-width:340px;margin:0 auto 1.3rem}
+.mem2-card{aspect-ratio:1;border-radius:14px;background:var(--lavender-pale);border:2px solid var(--lavender-light);display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;user-select:none}
+.mem2-card.face-down{font-size:0;color:transparent}
+.mem2-card.face-down::after{content:'💜';font-size:1.2rem}
+.mem2-card.flipped{background:var(--soft-white);border-color:var(--purple-light)}
+.mem2-card.matched{background:var(--green-pale);border-color:var(--green-soft);cursor:default}
+.mem2-stats{display:flex;justify-content:center;gap:2rem;margin-bottom:1.1rem;font-size:0.85rem;color:var(--stone)}
+.mem2-stats strong{color:var(--deep);font-weight:500}
+.affirm-display{min-height:110px;display:flex;align-items:center;justify-content:center;padding:2rem 1.5rem;margin-bottom:1.5rem;border-radius:20px;background:rgba(126,107,155,0.04);border:1.5px solid var(--lavender-light)}
+.affirm-text{font-family:'Lora',serif;font-size:1.25rem;color:var(--deep);line-height:1.6;max-width:420px;font-style:italic}
+.affirm-saved{font-size:0.8rem;color:var(--green-soft);margin-top:0.8rem;opacity:0;transition:opacity 0.3s}
+.affirm-saved.show{opacity:1}
+.mood-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(53,47,62,0.5);z-index:300;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.mood-overlay.show{display:flex}
+.mood-box{background:var(--cream);border-radius:24px;padding:2.2rem 2rem;text-align:center;max-width:380px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.mood-box h3{font-family:'Lora',serif;font-size:1.25rem;color:var(--deep);margin-bottom:0.5rem}
+.mood-box p{font-size:0.88rem;color:var(--stone);margin-bottom:1.25rem}
+.mood-emojis{display:flex;justify-content:center;gap:0.6rem;margin-bottom:1.5rem}
+.mood-emojis button{font-size:1.8rem;background:none;border:3px solid transparent;border-radius:50%;width:50px;height:50px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mood-emojis button.selected{border-color:var(--purple);background:var(--lavender-pale)}
+@keyframes confFall1{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(400deg);opacity:0}}
+@keyframes confFall2{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(-350deg);opacity:0}}
+@keyframes confFall3{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(520deg);opacity:0}}
+.confetti-piece{position:fixed;top:-10px;z-index:400;pointer-events:none;opacity:0.9}
+@media(max-width:768px){
+  nav{padding:0.95rem 1rem}
+  .hero,.page-hero,.section{padding-left:1rem;padding-right:1rem}
+  .nav-links{gap:0.75rem}
+  .r-item{flex-direction:column;align-items:flex-start}
+  .games-grid,.helplines-grid,.cards,.values{grid-template-columns:1fr}
+  .mem2-board{gap:0.45rem}
+  .breath-bubble,.breath-bubble-wrap{width:160px;height:160px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">Bloom<span>Better</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="mission.html">Mission</a></li>
+    <li><a href="games.html">Games</a></li>
+    <li><a href="help.html" class="nav-cta">Resources</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <p class="eyebrow">Wellness Games</p>
+  <h1>A few minutes of calm can change your whole day.</h1>
+  <p class="subtitle">Gentle games to help you breathe, focus, and feel lighter.</p>
+</section>
+<section class="section" style="padding-bottom:1rem">
+  <div class="games-grid">
+    <div class="game-card"><span class="game-tag">3-5 min</span><h3>🫧 Breathing Bubble</h3><p>Follow the bubble to calm your breath with guided patterns.</p><a href="#breathing">Jump to game ↓</a></div>
+    <div class="game-card"><span class="game-tag">2-5 min</span><h3>🌱 Gratitude Garden</h3><p>Plant a flower for each thing you're grateful for today.</p><a href="#garden">Jump to game ↓</a></div>
+    <div class="game-card"><span class="game-tag">2-4 min</span><h3>🌸 Mood Memory</h3><p>Match calming emoji pairs. A gentle focus exercise.</p><a href="#memory">Jump to game ↓</a></div>
+    <div class="game-card"><span class="game-tag">1 min</span><h3>✨ Affirmation Spin</h3><p>Receive a gentle reminder of your strength and worth.</p><a href="#affirm">Jump to game ↓</a></div>
+  </div>
+</section>
+<section class="game-wrap" id="breathing">
+  <div class="game-box">
+    <div class="section-header"><h2>Breathing Bubble</h2><p>Breathe in. Let go. You're doing great.</p></div>
+    <div class="breath-pattern-row">
+      <button class="breath-pat-btn active" onclick="setBreathPattern('relaxing')" data-pattern="relaxing">Relaxing 4-7-8</button>
+      <button class="breath-pat-btn" onclick="setBreathPattern('box')" data-pattern="box">Box 4-4-4-4</button>
+      <button class="breath-pat-btn" onclick="setBreathPattern('calm')" data-pattern="calm">Calm 5-5</button>
+    </div>
+    <div class="breath-bubble-wrap"><div class="breath-ring"></div><div class="breath-bubble" id="breathBubble">Press Start</div></div>
+    <div class="breath-info" id="breathCounter" aria-live="polite">Cycles: 0</div>
+    <div class="breath-controls">
+      <button class="btn-primary" id="breathStartBtn" onclick="toggleBreathing()">Begin Breathing →</button>
+      <button class="btn-secondary" id="breathResetBtn" onclick="resetBreathing()" style="display:none">End Session</button>
+    </div>
+  </div>
+</section>
+<section class="game-wrap" id="garden">
+  <div class="game-box">
+    <div class="section-header"><h2>Gratitude Garden</h2><p>Name something you're grateful for and watch your garden grow.</p></div>
+    <div class="garden-input-row">
+      <input type="text" class="garden-input" id="gardenInput" placeholder="I'm grateful for..." maxlength="40" onkeydown="if(event.key==='Enter')plantFlower()">
+      <button class="btn-primary" onclick="plantFlower()">Plant 🌸</button>
+    </div>
+    <div class="garden-plot" id="gardenPlot"><div class="garden-empty">Your garden is waiting for its first seed...</div></div>
+    <div class="garden-count" id="gardenCount"></div>
+  </div>
+</section>
+<section class="game-wrap" id="memory">
+  <div class="game-box">
+    <div class="section-header"><h2>Mood Memory</h2><p>Match the blooms. Quiet your mind.</p></div>
+    <div class="mem2-stats"><div>Moves: <strong id="mem2Moves">0</strong></div><div>Pairs: <strong id="mem2Pairs">0</strong> / 6</div></div>
+    <div class="mem2-board" id="mem2Board" role="grid" aria-label="Memory card game"></div>
+    <div id="mem2Win" style="display:none;padding:1.2rem">
+      <h3 style="font-family:'Lora',serif;font-size:1.3rem;color:var(--deep);margin-bottom:0.3rem">Beautiful work! 🎉</h3>
+      <p id="mem2WinMsg" style="font-size:0.9rem;color:var(--stone);margin-bottom:1rem"></p>
+    </div>
+    <button class="btn-secondary" onclick="initMemory2()">New Game</button>
+  </div>
+</section>
+<section class="game-wrap" id="affirm">
+  <div class="game-box">
+    <div class="section-header"><h2>Affirmation Spin</h2><p>A gentle reminder, just for you.</p></div>
+    <div class="affirm-cat-row">
+      <button class="affirm-cat-btn active" onclick="setAffirmCat('all')" data-cat="all">All</button>
+      <button class="affirm-cat-btn" onclick="setAffirmCat('strength')" data-cat="strength">Strength</button>
+      <button class="affirm-cat-btn" onclick="setAffirmCat('calm')" data-cat="calm">Calm</button>
+      <button class="affirm-cat-btn" onclick="setAffirmCat('joy')" data-cat="joy">Joy</button>
+      <button class="affirm-cat-btn" onclick="setAffirmCat('growth')" data-cat="growth">Growth</button>
+    </div>
+    <div class="affirm-display"><div class="affirm-text" id="affirmText">Press the button to receive your affirmation ✨</div></div>
+    <button class="btn-primary" onclick="spinAffirmation()">✨ New Affirmation</button>
+    <div class="affirm-saved" id="affirmSaved">💜 Saved to your heart</div>
+  </div>
+</section>
+<div class="mood-overlay" id="moodOverlay" role="dialog" aria-modal="true" aria-label="Mood check-in">
+  <div class="mood-box">
+    <h3 id="moodTitle">How are you feeling right now?</h3>
+    <p>No right answer. Just check in with yourself.</p>
+    <div class="mood-emojis" id="moodEmojis">
+      <button onclick="selectMood(this,1)">😢</button>
+      <button onclick="selectMood(this,2)">😔</button>
+      <button onclick="selectMood(this,3)">😐</button>
+      <button onclick="selectMood(this,4)">🙂</button>
+      <button onclick="selectMood(this,5)">😊</button>
+    </div>
+    <button class="btn-primary" onclick="submitMood()" id="moodSubmit" style="opacity:0.4;pointer-events:none">Save & Continue</button>
+  </div>
+</div>
+<script>
+// API functions for game logging
+const BASE = 'http://localhost:3000'; // Adjust this to match your API URL
+
+function getToken() {
+  return localStorage.getItem("bloom_token");
+}
+
+async function authFetch(path, options = {}) {
+  const token = getToken();
+  return fetch(`${BASE}${path}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers,
+    },
+  });
+}
+
+async function logGame(gameId, opts = {}) {
+  try {
+    const res = await authFetch("/api/game/log", {
+      method: "POST",
+      body: JSON.stringify({ gameId, ...opts }),
+    });
+    return res.json();
+  } catch (error) {
+    console.error('Failed to log game:', error);
+  }
+}
+var selectedMood = 0, moodCallback = null;
+function showMoodRating(title, cb) {
+  document.getElementById('moodTitle').textContent = title || 'How are you feeling right now?';
+  selectedMood = 0;
+  document.querySelectorAll('#moodEmojis button').forEach(function(b) { b.classList.remove('selected'); });
+  var btn = document.getElementById('moodSubmit');
+  btn.style.opacity = '0.4'; btn.style.pointerEvents = 'none';
+  moodCallback = cb;
+  document.getElementById('moodOverlay').classList.add('show');
+}
+function selectMood(btn, val) {
+  selectedMood = val;
+  document.querySelectorAll('#moodEmojis button').forEach(function(b) { b.classList.remove('selected'); });
+  btn.classList.add('selected');
+  var sub = document.getElementById('moodSubmit');
+  sub.style.opacity = '1'; sub.style.pointerEvents = 'auto';
+}
+function submitMood() {
+  document.getElementById('moodOverlay').classList.remove('show');
+  if (moodCallback) moodCallback(selectedMood);
+}
+var breathPatterns = {
+  relaxing: { phases: [{ label: 'Breathe in…', duration: 4000, scale: 'inhale' },{ label: 'Hold gently…', duration: 7000, scale: 'inhale' },{ label: 'Breathe out…', duration: 8000, scale: 'exhale' }]},
+  box: { phases: [{ label: 'Breathe in…', duration: 4000, scale: 'inhale' },{ label: 'Hold…', duration: 4000, scale: 'inhale' },{ label: 'Breathe out…', duration: 4000, scale: 'exhale' },{ label: 'Hold…', duration: 4000, scale: 'exhale' }]},
+  calm: { phases: [{ label: 'Breathe in…', duration: 5000, scale: 'inhale' },{ label: 'Breathe out…', duration: 5000, scale: 'exhale' }]}
+};
+var currentBreathPattern = 'relaxing', breathInterval = null, breathCycles = 0, breathRunning = false;
+function setBreathPattern(p) {
+  currentBreathPattern = p;
+  document.querySelectorAll('.breath-pat-btn').forEach(function(btn) { btn.classList.toggle('active', btn.dataset.pattern === p); });
+  if (breathRunning) { stopBreathingSession(); toggleBreathing(); }
+}
+function toggleBreathing() {
+  if (breathRunning) { stopBreathingSession(); endBreathSession(); return; }
+  breathRunning = true; breathCycles = 0;
+  document.getElementById('breathStartBtn').textContent = 'Pause';
+  document.getElementById('breathResetBtn').style.display = '';
+  runBreathCycle();
+}
+function runBreathCycle() {
+  var bubble = document.getElementById('breathBubble');
+  var phases = breathPatterns[currentBreathPattern].phases;
+  var i = 0;
+  function nextPhase() {
+    if (!breathRunning) return;
+    if (i >= phases.length) { breathCycles++; document.getElementById('breathCounter').textContent = 'Cycles: ' + breathCycles; i = 0; }
+    var phase = phases[i];
+    bubble.textContent = phase.label;
+    bubble.className = 'breath-bubble ' + phase.scale;
+    i++;
+    breathInterval = setTimeout(nextPhase, phase.duration);
+  }
+  nextPhase();
+}
+function stopBreathingSession() { breathRunning = false; clearTimeout(breathInterval); }
+function resetBreathing() { stopBreathingSession(); endBreathSession(); }
+function endBreathSession() {
+  var bubble = document.getElementById('breathBubble');
+  bubble.textContent = 'Press Start'; bubble.className = 'breath-bubble';
+  document.getElementById('breathCounter').textContent = 'Cycles: 0';
+  document.getElementById('breathStartBtn').textContent = 'Begin Breathing →';
+  document.getElementById('breathResetBtn').style.display = 'none';
+  if (breathCycles > 0) { setTimeout(function() { showMoodRating('How do you feel after breathing?', async function(mood) { await logGame("breathing-exercise", { moodScore: mood }); }); }, 300); }
+  breathCycles = 0;
+}
+var gardenFlowers = ['🌸','🌷','🌻','🌺','🌹','🪻','💐','🌼','🪷','🌿','🍀','🌾'], gardenItems = [];
+function plantFlower() {
+  var input = document.getElementById('gardenInput'), text = input.value.trim();
+  if (!text) return;
+  gardenItems.push(text); input.value = ''; renderGarden(); input.focus();
+}
+function renderGarden() {
+  var plot = document.getElementById('gardenPlot');
+  if (!gardenItems.length) { plot.innerHTML = '<div class="garden-empty">Your garden is waiting for its first seed...</div>'; document.getElementById('gardenCount').textContent = ''; return; }
+  plot.innerHTML = gardenItems.map(function(item, i) {
+    return '<div class="garden-flower" title="' + item.replace(/"/g,'&quot;') + '"><span class="gf-icon">' + gardenFlowers[i % gardenFlowers.length] + '</span><span class="gf-label">' + item + '</span></div>';
+  }).join('');
+  var count = gardenItems.length;
+  document.getElementById('gardenCount').textContent = count + ' bloom' + (count !== 1 ? 's' : '') + ' of gratitude 🌿';
+}
+var EMOJIS2 = ['😊','😌','🥰','😤','😢','😎'];
+var mem2Flipped = [], mem2Matched = 0, mem2Moves = 0, mem2Locked = false;
+function initMemory2() {
+  mem2Matched = 0; mem2Moves = 0; mem2Flipped = []; mem2Locked = false;
+  document.getElementById('mem2Moves').textContent = '0';
+  document.getElementById('mem2Pairs').textContent = '0';
+  document.getElementById('mem2Win').style.display = 'none';
+  var pairs = EMOJIS2.concat(EMOJIS2);
+  for (var i = pairs.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp; }
+  var grid = document.getElementById('mem2Board'); grid.innerHTML = '';
+  pairs.forEach(function(emoji) {
+    var card = document.createElement('div');
+    card.className = 'mem2-card face-down'; card.dataset.emoji = emoji;
+    card.onclick = function() { flipCard2(card); };
+    grid.appendChild(card);
+  });
+}
+function flipCard2(card) {
+  if (mem2Locked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+  card.classList.remove('face-down'); card.classList.add('flipped'); card.textContent = card.dataset.emoji; mem2Flipped.push(card);
+  if (mem2Flipped.length === 2) {
+    mem2Moves++; document.getElementById('mem2Moves').textContent = mem2Moves; mem2Locked = true;
+    var a = mem2Flipped[0], b = mem2Flipped[1];
+    if (a.dataset.emoji === b.dataset.emoji) {
+      setTimeout(function() { a.classList.add('matched'); b.classList.add('matched'); mem2Matched++; document.getElementById('mem2Pairs').textContent = mem2Matched; mem2Flipped = []; mem2Locked = false; if (mem2Matched === EMOJIS2.length) winMemory2(); }, 300);
+    } else {
+      setTimeout(function() { a.classList.remove('flipped'); a.classList.add('face-down'); a.textContent = ''; b.classList.remove('flipped'); b.classList.add('face-down'); b.textContent = ''; mem2Flipped = []; mem2Locked = false; }, 900);
+    }
+  }
+}
+function winMemory2() {
+  document.getElementById('mem2WinMsg').textContent = 'All ' + EMOJIS2.length + ' pairs found in ' + mem2Moves + ' moves!';
+  document.getElementById('mem2Win').style.display = '';
+  var colors = ['#7E6B9B','#C9BDE0','#B89FC2','#A8C5A0','#E8C9A0','#C9A0B0'], anims = ['confFall1','confFall2','confFall3'];
+  for (var i = 0; i < 40; i++) {
+    var el = document.createElement('div'); el.className = 'confetti-piece';
+    var size = 5 + Math.random() * 7;
+    el.style.cssText = 'left:' + (Math.random()*100) + '%;width:' + size + 'px;height:' + size + 'px;background:' + colors[Math.floor(Math.random()*colors.length)] + ';border-radius:' + (Math.random()>0.5?'50%':'2px') + ';animation:' + anims[Math.floor(Math.random()*3)] + ' ' + (1.5+Math.random()*2) + 's ease-out ' + (Math.random()*0.5) + 's forwards';
+    document.body.appendChild(el); setTimeout(function(e) { e.remove(); }.bind(null, el), 4500);
+  }
+  setTimeout(function() { showMoodRating('Nice work! How are you feeling?', async function(mood) { await logGame("mood-memory", { moodScore: mood }); }); }, 1000);
+}
+var affirmations = {
+  strength: ["You are stronger than you think, and braver than you feel.","You've survived 100% of your hardest days. That's incredible.","Your struggles don't define you - your courage does.","It's okay to rest. Strength isn't about never stopping.","You are worthy of good things, even on hard days.","Every small step you take is a victory worth celebrating."],
+  calm: ["This moment is enough. You are enough.","Breathe in peace. Breathe out what you can't control.","You don't need to have it all figured out right now.","Be gentle with yourself - you're doing the best you can.","Let go of perfection. Progress is beautiful.","Your calm is your superpower. Protect it."],
+  joy: ["There is joy waiting for you - even in small moments.","You deserve laughter, lightness, and love.","Today has something good in it, even if it's tiny.","Your smile matters more than you know.","Let yourself feel the good. You've earned it.","Happiness isn't selfish - it's necessary."],
+  growth: ["You're not behind. You're on your own timeline.","Every ending holds the seed of a new beginning.","Growth isn't always visible, but it's always happening.","You're allowed to change your mind, your path, your story.","The fact that you're trying means you're growing.","Who you're becoming is worth the wait."]
+};
+var currentAffirmCat = 'all', lastAffirmIdx = -1;
+function setAffirmCat(cat) {
+  currentAffirmCat = cat;
+  document.querySelectorAll('.affirm-cat-btn').forEach(function(btn) { btn.classList.toggle('active', btn.dataset.cat === cat); });
+}
+function spinAffirmation() {
+  var pool = [];
+  if (currentAffirmCat === 'all') { Object.keys(affirmations).forEach(function(k) { pool = pool.concat(affirmations[k]); }); } else { pool = affirmations[currentAffirmCat] || []; }
+  if (!pool.length) return;
+  var idx; do { idx = Math.floor(Math.random() * pool.length); } while (idx === lastAffirmIdx && pool.length > 1);
+  lastAffirmIdx = idx;
+  document.getElementById('affirmText').textContent = '“' + pool[idx] + '”';
+  var msg = document.getElementById('affirmSaved'); msg.classList.add('show'); setTimeout(function() { msg.classList.remove('show'); }, 2000);
+}
+initMemory2();
+</script>
+
+<footer>
+  <div class="footer-logo">Bloom<span>Better</span></div>
+  <p>&copy; 2026 BloomBetter. Built with care by people who care.</p>
+</footer>
+</body>
+</html>

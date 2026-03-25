@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BloomBetter - Help & Resources</title>
+<meta name="theme-color" content="#7E6B9B">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#7E6B9B;--purple-mid:#9683B2;--purple-light:#B8A9CD;
+  --lavender:#C9BDE0;--lavender-light:#DDD4EC;--lavender-pale:#EDE8F5;
+  --lavender-whisper:#F5F1FA;--mauve:#B89FC2;--rose:#C9A0B0;
+  --cream:#FDFBFF;--stone:#7A7186;--earth:#564D63;--deep:#352F3E;
+  --soft-white:#FEFCFF;--green-soft:#A8C5A0;--green-pale:#E5F0E3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--earth);background:var(--cream);line-height:1.7;font-weight:300;overflow-x:hidden}
+nav{position:sticky;top:0;left:0;right:0;z-index:200;padding:1.1rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(253,251,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(126,107,155,0.1)}
+.logo{font-family:'Lora',serif;font-size:1.4rem;font-weight:500;color:var(--deep);text-decoration:none;letter-spacing:-0.02em}
+.logo span{color:var(--purple)}
+.nav-links{display:flex;gap:1.25rem;list-style:none;align-items:center;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--stone);font-size:0.9rem;font-weight:400;letter-spacing:0.02em}
+.nav-links a:hover{color:var(--deep)}
+.nav-cta{background:var(--purple);color:white!important;padding:0.55rem 1.1rem;border-radius:100px;font-weight:500}
+.hero,.page-hero{padding:5.5rem 2rem 3.5rem;text-align:center;background:linear-gradient(180deg,var(--lavender-whisper) 0%,var(--cream) 100%)}
+.hero h1,.page-hero h1{font-family:'Lora',serif;font-size:clamp(2rem,5vw,3.6rem);font-weight:500;line-height:1.2;color:var(--deep);letter-spacing:-0.02em;margin-bottom:1rem}
+.hero p,.page-hero p,.subtitle{font-size:1rem;color:var(--stone);max-width:640px;margin:0 auto}
+.eyebrow{font-size:0.78rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--purple-mid);margin-bottom:1rem}
+.section{padding:4rem 2rem;max-width:1050px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:2rem}
+.section-header h2{font-family:'Lora',serif;font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:500;color:var(--deep);margin-bottom:0.5rem}
+.section-header p{color:var(--stone);font-size:0.98rem;max-width:520px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.card,.hl-card,.value-card,.game-card{background:var(--soft-white);border:1px solid rgba(126,107,155,0.1);border-radius:18px;padding:1.5rem;box-shadow:0 8px 24px rgba(126,107,155,0.04)}
+.card h3,.hl-card h3,.value-card h3,.game-card h3{font-family:'Lora',serif;font-size:1.08rem;font-weight:500;color:var(--deep);margin-bottom:0.35rem}
+.card p,.hl-card p,.value-card p,.game-card p{color:var(--stone);font-size:0.9rem}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:0.45rem;padding:0.9rem 1.6rem;border-radius:100px;text-decoration:none;font-weight:500;font-size:0.95rem;border:none;cursor:pointer}
+.btn-primary{background:var(--purple);color:white}
+.btn-secondary{background:transparent;color:var(--earth);border:1.5px solid var(--lavender)}
+.btn-row{display:flex;gap:0.85rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+.quote-section{padding:3rem 2rem;background:var(--lavender-whisper)}
+.quote-inner{max-width:650px;margin:0 auto;text-align:center}
+.quote-inner blockquote{font-family:'Lora',serif;font-size:clamp(1.05rem,2vw,1.3rem);font-style:italic;color:var(--deep);line-height:1.65;margin-bottom:0.9rem}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+footer{background:var(--deep);color:rgba(255,255,255,0.75);padding:2rem;text-align:center;font-size:0.8rem;margin-top:3rem}
+.footer-logo{font-family:'Lora',serif;font-size:1.1rem;color:white;margin-bottom:0.5rem}
+.footer-logo span{color:var(--lavender)}
+.helplines-grid,.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.hl-badge,.game-tag{display:inline-flex;font-size:0.68rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:0.25rem 0.7rem;border-radius:100px;background:var(--lavender-pale);color:var(--purple);margin-bottom:0.55rem}
+.hl-num{font-size:1rem;font-weight:600;color:var(--purple);margin:0.2rem 0 0.35rem}
+.r-list{display:flex;flex-direction:column;gap:0.75rem}
+.r-item{background:var(--soft-white);border:1px solid rgba(126,107,155,0.08);border-radius:11px;padding:1rem 1.15rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.r-item-text h3{font-family:'Lora',serif;font-size:0.95rem;font-weight:500;color:var(--deep);margin-bottom:0.12rem}
+.r-item-text p{font-size:0.84rem;color:var(--stone)}
+.r-item>a{flex-shrink:0;color:var(--purple);text-decoration:none;font-weight:500;font-size:0.84rem}
+.disclaimer{padding:1.5rem 2rem;text-align:center;max-width:750px;margin:0 auto}
+.disclaimer p{font-size:0.8rem;color:var(--stone)}
+.game-wrap{max-width:850px;margin:0 auto;padding:0 2rem 3rem}
+.game-box{margin:1.5rem auto 2.5rem;background:var(--soft-white);border:1px solid rgba(126,107,155,0.1);border-radius:22px;padding:2rem;text-align:center}
+.breath-bubble-wrap{position:relative;width:200px;height:200px;margin:0 auto 1.5rem}
+.breath-bubble{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--lavender-pale),var(--purple-light),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:500;color:#fff;transition:transform 4s ease-in-out;box-shadow:0 8px 40px rgba(126,107,155,0.25)}
+.breath-bubble.inhale{transform:scale(1.35)}
+.breath-bubble.exhale{transform:scale(0.8)}
+.breath-ring{position:absolute;inset:-12px;border-radius:50%;border:2px dashed var(--lavender-light);opacity:0.5;animation:ringRotate 14s linear infinite}
+@keyframes ringRotate{to{transform:rotate(360deg)}}
+.breath-pattern-row,.affirm-cat-row{display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.2rem}
+.breath-pat-btn,.affirm-cat-btn{font-size:0.78rem;padding:0.38rem 0.85rem;border-radius:100px;border:1.5px solid var(--lavender-light);background:transparent;color:var(--stone);cursor:pointer;font-family:'DM Sans',sans-serif}
+.breath-pat-btn.active,.affirm-cat-btn.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.breath-info,.garden-count{font-size:0.85rem;color:var(--stone);min-height:1.2rem;margin-bottom:0.3rem}
+.breath-controls{display:flex;gap:0.75rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+.garden-input-row{display:flex;gap:0.7rem;max-width:420px;margin:0 auto 1.3rem;flex-wrap:wrap}
+.garden-input{flex:1;font-family:'DM Sans',sans-serif;font-size:0.92rem;padding:0.65rem 1rem;border:1.5px solid var(--lavender-light);border-radius:100px;background:var(--soft-white);color:var(--deep);outline:none;min-width:240px}
+.garden-plot{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;min-height:110px;padding:1.5rem;background:rgba(126,107,155,0.03);border-radius:20px;border:1.5px dashed var(--lavender-light)}
+.garden-flower{display:flex;flex-direction:column;align-items:center;gap:0.25rem}
+.garden-flower .gf-icon{font-size:2.1rem}
+.garden-flower .gf-label{font-size:0.72rem;color:var(--stone);max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.garden-empty{color:var(--lavender);font-size:0.88rem;padding:2rem}
+.mem2-board{display:grid;grid-template-columns:repeat(4,1fr);gap:0.65rem;max-width:340px;margin:0 auto 1.3rem}
+.mem2-card{aspect-ratio:1;border-radius:14px;background:var(--lavender-pale);border:2px solid var(--lavender-light);display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;user-select:none}
+.mem2-card.face-down{font-size:0;color:transparent}
+.mem2-card.face-down::after{content:'💜';font-size:1.2rem}
+.mem2-card.flipped{background:var(--soft-white);border-color:var(--purple-light)}
+.mem2-card.matched{background:var(--green-pale);border-color:var(--green-soft);cursor:default}
+.mem2-stats{display:flex;justify-content:center;gap:2rem;margin-bottom:1.1rem;font-size:0.85rem;color:var(--stone)}
+.mem2-stats strong{color:var(--deep);font-weight:500}
+.affirm-display{min-height:110px;display:flex;align-items:center;justify-content:center;padding:2rem 1.5rem;margin-bottom:1.5rem;border-radius:20px;background:rgba(126,107,155,0.04);border:1.5px solid var(--lavender-light)}
+.affirm-text{font-family:'Lora',serif;font-size:1.25rem;color:var(--deep);line-height:1.6;max-width:420px;font-style:italic}
+.affirm-saved{font-size:0.8rem;color:var(--green-soft);margin-top:0.8rem;opacity:0;transition:opacity 0.3s}
+.affirm-saved.show{opacity:1}
+.mood-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(53,47,62,0.5);z-index:300;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.mood-overlay.show{display:flex}
+.mood-box{background:var(--cream);border-radius:24px;padding:2.2rem 2rem;text-align:center;max-width:380px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.mood-box h3{font-family:'Lora',serif;font-size:1.25rem;color:var(--deep);margin-bottom:0.5rem}
+.mood-box p{font-size:0.88rem;color:var(--stone);margin-bottom:1.25rem}
+.mood-emojis{display:flex;justify-content:center;gap:0.6rem;margin-bottom:1.5rem}
+.mood-emojis button{font-size:1.8rem;background:none;border:3px solid transparent;border-radius:50%;width:50px;height:50px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mood-emojis button.selected{border-color:var(--purple);background:var(--lavender-pale)}
+@keyframes confFall1{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(400deg);opacity:0}}
+@keyframes confFall2{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(-350deg);opacity:0}}
+@keyframes confFall3{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(520deg);opacity:0}}
+.confetti-piece{position:fixed;top:-10px;z-index:400;pointer-events:none;opacity:0.9}
+@media(max-width:768px){
+  nav{padding:0.95rem 1rem}
+  .hero,.page-hero,.section{padding-left:1rem;padding-right:1rem}
+  .nav-links{gap:0.75rem}
+  .r-item{flex-direction:column;align-items:flex-start}
+  .games-grid,.helplines-grid,.cards,.values{grid-template-columns:1fr}
+  .mem2-board{gap:0.45rem}
+  .breath-bubble,.breath-bubble-wrap{width:160px;height:160px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">Bloom<span>Better</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="mission.html">Mission</a></li>
+    <li><a href="games.html">Games</a></li>
+    <li><a href="help.html" class="nav-cta">Help & Resources</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <p class="eyebrow">Resources & Helplines</p>
+  <h1>You deserve help that's one call away.</h1>
+  <p class="subtitle">Free, confidential, available whenever you need them.</p>
+</section>
+<section class="section">
+  <div class="section-header"><h2>Hotlines & Helplines</h2></div>
+  <div class="helplines-grid">
+    <div class="hl-card"><span class="hl-badge">24/7 · Free</span><h3>National Maternal Mental Health Hotline</h3><div class="hl-num">1-833-TLC-MAMA</div><p>Maternal mental health counselors. English & Spanish.</p><a href="https://mchb.hrsa.gov/programs-impact/national-maternal-mental-health-hotline" target="_blank" rel="noopener">Visit →</a></div>
+    <div class="hl-card"><span class="hl-badge">Call or Text</span><h3>PSI HelpLine</h3><div class="hl-num">1-800-944-4773</div><p>Support, resources, and perinatal provider referrals.</p><a href="https://postpartum.net/get-help/psi-helpline/" target="_blank" rel="noopener">Visit →</a></div>
+    <div class="hl-card"><span class="hl-badge">24/7 · Free</span><h3>988 Suicide & Crisis Lifeline</h3><div class="hl-num">Call or text 988</div><p>Immediate support. Phone, text, or chat.</p><a href="https://988lifeline.org/" target="_blank" rel="noopener">Visit →</a></div>
+    <div class="hl-card"><span class="hl-badge">24/7 · Text</span><h3>Crisis Text Line</h3><div class="hl-num">Text HOME to 741741</div><p>Trained crisis counselors, 24/7.</p><a href="https://www.crisistextline.org/" target="_blank" rel="noopener">Visit →</a></div>
+    <div class="hl-card"><span class="hl-badge">24/7 · Referrals</span><h3>SAMHSA Helpline</h3><div class="hl-num">1-800-662-4357</div><p>Free mental health and substance use referrals.</p><a href="https://www.samhsa.gov/find-help/national-helpline" target="_blank" rel="noopener">Visit →</a></div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="section-header"><h2>Find a Therapist</h2></div>
+  <div class="r-list">
+    <div class="r-item"><div class="r-item-text"><h3>PSI Provider Directory</h3><p>Most comprehensive perinatal mental health directory.</p></div><a href="https://psidirectory.com/" target="_blank" rel="noopener">Visit →</a></div>
+    <div class="r-item"><div class="r-item-text"><h3>PostpartumDepression.org</h3><p>Therapist finder for postpartum concerns.</p></div><a href="https://www.postpartumdepression.org/find-therapy/" target="_blank" rel="noopener">Visit →</a></div>
+    <div class="r-item"><div class="r-item-text"><h3>Psychology Today - Postpartum</h3><p>Filters for insurance, location, specialty.</p></div><a href="https://www.psychologytoday.com/us/therapists/postpartum-depression" target="_blank" rel="noopener">Visit →</a></div>
+    <div class="r-item"><div class="r-item-text"><h3>Open Path Collective</h3><p>Affordable sessions ($30-$80).</p></div><a href="https://openpathcollective.org/" target="_blank" rel="noopener">Visit →</a></div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="section-header"><h2>Communities & Support Groups</h2></div>
+  <div class="r-list">
+    <div class="r-item"><div class="r-item-text"><h3>PSI Online Support Groups</h3><p>Free weekly groups for different parent communities.</p></div><a href="https://postpartum.net/get-help/psi-online-support-meetings/" target="_blank" rel="noopener">Visit →</a></div>
+    <div class="r-item"><div class="r-item-text"><h3>Postpartum Health Alliance</h3><p>Peer support groups and education.</p></div><a href="https://postpartumhealthalliance.org/" target="_blank" rel="noopener">Visit →</a></div>
+    <div class="r-item"><div class="r-item-text"><h3>The Motherhood Center</h3><p>Day programs, groups, and intensive outpatient support.</p></div><a href="https://themotherhoodcenter.com/" target="_blank" rel="noopener">Visit →</a></div>
+  </div>
+</section>
+<section class="disclaimer"><p>These resources are informational and don't replace professional advice. In crisis, call <strong>988</strong> or visit your nearest ER.</p></section>
+
+<footer>
+  <div class="footer-logo">Bloom<span>Better</span></div>
+  <p>&copy; 2026 BloomBetter. Built with care by people who care.</p>
+</footer>
+</body>
+</html>
